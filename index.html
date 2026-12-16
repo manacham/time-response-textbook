@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>時間応答の学習教材</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Yu Gothic","Meiryo",sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  line-height: 1.8;
+}
+
+header {
+  background: #24476b;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+main {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.intro h2 {
+  color: #24476b;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.intro p {
+  margin: 0;
+  text-indent: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card h3 {
+  color: #24476b;
+  font-size: 21px;
+  margin: 0 0 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #24476b;
+}
+
+.card p {
+  margin: 0 0 25px;
+  flex-grow: 1;
+}
+
+.card a {
+  display: block;
+  background: #24476b;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  padding: 12px;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.card a:hover {
+  background: #35658f;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  padding: 25px 10px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 20px 10px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  main {
+    margin: 25px auto;
+    padding: 0 15px;
+  }
+
+  .intro h2 {
+    font-size: 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .card {
+    padding: 22px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>時間応答の学習教材</h1>
+</header>
+
+<main>
+
+  <div class="intro">
+    <h2>学習する内容を選択してください</h2>
+    <p>
+      学習したい要素を選び、パラメータによる応答の変化を確認しましょう。
+    </p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>一次遅れ要素</h3>
+      <p>
+        時定数 T やゲイン K による出力の変化を学習します。
+        パラメータを変更しながら、時間の経過に伴う応答の違いを確認できます。
+      </p>
+      <a href="Howto.html">学習する</a>
+    </div>
+
+    <div class="card">
+      <h3>二次遅れ要素</h3>
+      <p>
+        減衰係数 ζ や固有角振動数 ω<sub>n</sub> による出力の変化を学習します。
+        振動の有無や応答の速さの違いを確認できます。
+      </p>
+      <a href="Howto2.html">学習する</a>
+    </div>
+
+  </div>
+
+</main>
+
+</body>
+</html>
