@@ -3287,22 +3287,25 @@ renflag=-1;
 
 </script>
 <script id="csdraw" type="text/x-cindyscript">
-
-Ketinit();
+Ketinit(2);
 Setwindow([0,20],[0,20]);
 
 if(!isreal(t1editInit),
-  Seteditable(101,["0","Size=11","Width=44"]);
-  Seteditable(102,["0","Size=11","Width=44"]);
+  Seteditable(101,["0.5","Size=11","Width=44"]);
+  Seteditable(102,["4","Size=11","Width=44"]);
   Seteditable(103,["0.1","Size=11","Width=44"]);
-  Seteditable(104,["0.1","Size=11","Width=44"]);
-  Seteditable(105,["1","Size=11","Width=44"]);
-  Seteditable(106,["1","Size=11","Width=44"]);
+  Seteditable(104,["2","Size=11","Width=44"]);
+  Seteditable(105,["10","Size=11","Width=44"]);
+  Seteditable(106,["10","Size=11","Width=44"]);
   t1editInit=1;
 );
 
 Letter([[22,23],"e","・減衰係数ζ"],["Size=1.2"]);
 Slider("S",[23.25,21.5],[31.25,21.5],["Color=[1,0,0]"]);
+if(!isreal(t2SInit),
+  S.x=23.25+0.5/10*8;
+  t2SInit=1;
+);
 Zeta1=(S.x-23.25)/8*10;
 if(Zeta1<0.001,Zeta1=0);
 Expr([[21.5,21.5],"e","\zeta_1"]);
@@ -3334,6 +3337,10 @@ Letter([[29.65,20.5],"c","8"]);
 Letter([[31.25,20.5],"c","10"]);
 
 Slider("U",[23.25,19.5],[31.25,19.5],["Color=[0,0,1]"]);
+if(!isreal(t2UInit),
+  U.x=23.25+4/10*8;
+  t2UInit=1;
+);
 Zeta2=(U.x-23.25)/8*10;
 if(Zeta2<0.001,Zeta2=0);
 Expr([[21.5,19.5],"e","\zeta_2"]);
@@ -3373,6 +3380,10 @@ Letter([[22,6],"e","縦軸表示倍率"]);
 Letter([[22,17],"e","・固有角周波数ωn"],["Size=1.2"]);
 
 Slider("H",[23.25,15.5],[31.25,15.5],["Color=[1,0,0]"]);
+if(!isreal(t2HInit),
+  H.x=23.25+4*log(0.1/0.1)/log(10);
+  t2HInit=1;
+);
 Wn1=0.1*10^((H.x-23.25)/4);
 Expr([[21,15.5],"e","\omega n_1"]);
 if(Ptselected(H),Subsedit(103,text(Wn1)));
@@ -3405,6 +3416,10 @@ Letter([[30.05,14.5],"c","5"],["size=0.75"]);
 Letter([[31.25,14.5],"c","10"],["size=0.75"]);
 
 Slider("J",[23.25,13.5],[31.25,13.5],["Color=[0,0,1]"]);
+if(!isreal(t2JInit),
+  J.x=23.25+4*log(2/0.1)/log(10);
+  t2JInit=1;
+);
 Wn2=0.1*10^((J.x-23.25)/4);
 Expr([[21,13.5],"e","\omega n_2"]);
 if(Ptselected(J),Subsedit(104,text(Wn2)));
@@ -3436,8 +3451,10 @@ Letter([[28.45,12.5],"c","2"],["size=0.75"]);
 Letter([[30.05,12.5],"c","5"],["size=0.75"]);
 Letter([[31.25,12.5],"c","10"],["size=0.75"]);
 
-Letter([[35,26],"w","ζ1="+text(Zeta1)+"  ζ2="+text(Zeta2)]);
-Letter([[35,25],"w","ωn1="+text(Wn1)+"  ωn2="+text(Wn2)]);
+Expr([[29,26],"e","\zeta_1="+text(Zeta1)]);
+Expr([[33,26],"e","\zeta_2="+text(Zeta2)]);
+Expr([[29,25],"e","\omega n_1="+text(Wn1)]);
+Expr([[33,25],"e","\omega n_2="+text(Wn2)]);
 
 if(Zeta1==0,
 Response1=2*3.14159265358979/Wn1
@@ -3495,10 +3512,20 @@ zoomLimitY=ymax/(PeakMax*1.1);
 zoomMaxX=10;
 zoomMaxY=10;
 
+zoomMaxX=10;
+zoomMaxY=10;
+
 Slider("FA-F-FB",[23.25,7.8],[31.25,7.8]);
+if(!isreal(t2FInit),
+  F.x=31.25;
+  t2FInit=1;
+);
 
 Slider("GA-G-GB",[23.25,5],[31.25,5]);
-
+if(!isreal(t2GInit),
+  G.x=31.25;
+  t2GInit=1;
+);
 
 requestedZoomX=1;
 if(F.x>=24.05,requestedZoomX=2);
@@ -3620,7 +3647,6 @@ zoomX=requestedZoomX;
 zoomY=requestedZoomY;
 
 if(renflag==1,
-
   if(Ptselected(F),
     G.x=F.x;
     requestedZoomY=requestedZoomX;
@@ -3768,12 +3794,12 @@ if(renflag==-1,
 Letter([[27,2.75],"e","連動していません"]);
 );
 
-Text101.xy=[33,21.25];
-Text102.xy=[33,19.15];
-Text103.xy=[33,15.25];
-Text104.xy=[33,13.25];
-Text105.xy=[33,7.5];
-Text106.xy=[33,4.75];
+Text101.xy=[32.5,21.25];
+Text102.xy=[32.5,19.15];
+Text103.xy=[32.5,15.25];
+Text104.xy=[32.5,13.25];
+Text105.xy=[32.5,7.5];
+Text106.xy=[32.5,4.75];
 Setketcindyjs(["Color=offwhite"]);
 
 Windispg();
@@ -3797,25 +3823,25 @@ var cdy = CindyJS({
   geometry: [
     {name: "SW", type: "Free", pos: [0.0, 0.0, 4.0], color: [1.0,1.0,1.0], labeled: false, size: 2.0, border:false },
     {name: "NE", type: "Free", pos: [4.0, 4.0, 0.2], color: [1.0,1.0,1.0], labeled: false, size: 2.0, border:false },
-    {name: "S", type: "Free", pos: [4.0, 3.698924731182795, 0.17204301075268819], color: [1.0, 0.0, 0.0], labeled: false, size: 8.0, border: true },
-    {name: "U", type: "Free", pos: [4.0, 3.3525315911630704, 0.17192469698272156], color: [1.0, 0.0, 0.0], labeled: false, size: 8.0, border: true },
-    {name: "F", type: "Free", pos: [4.0, 1.3419354838709676, 0.17204301075268819], color: [1.0, 0.0, 0.0], labeled: false, size: 8.0, border: true },
+    {name: "S", type: "Free", pos: [4.0, 3.636363636363637, 0.16913319238900637], color: [1.0, 0.0, 0.0], labeled: false, size: 8.0, border: true },
+    {name: "U", type: "Free", pos: [4.0, 2.948960302457467, 0.15122873345935728], color: [1.0, 0.0, 0.0], labeled: false, size: 8.0, border: true },
+    {name: "F", type: "Free", pos: [4.0, 0.9983999999999998, 0.12799999999999997], color: [1.0, 0.0, 0.0], labeled: false, size: 8.0, border: true },
     {name: "H", type: "Free", pos: [4.0, 2.6666666666666665, 0.17204301075268819], color: [1.0, 0.0, 0.0], labeled: false, size: 8.0, border: true },
-    {name: "J", type: "Free", pos: [4.0, 2.3225806451612905, 0.17204301075268819], color: [1.0, 0.0, 0.0], labeled: false, size: 8.0, border: true },
-    {name: "G", type: "Free", pos: [4.0, 0.8594794983647244, 0.17189589967294486], color: [1.0, 0.0, 0.0], labeled: false, size: 8.0, border: true },
-    {name: "Text101", type: "EditableText", pos: [4.0, 2.5757575757575757, 0.12121212121212122], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 30, text: "0", textsize: 11.0},
-    {name: "Text102", type: "EditableText", pos: [4.0, 2.321212121212121, 0.12121212121212122], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 30, text: "0.02", textsize: 11.0},
-    {name: "Text103", type: "EditableText", pos: [4.0, 1.8484848484848484, 0.12121212121212122], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 30, text: "0.1", textsize: 11.0},
-    {name: "Text104", type: "EditableText", pos: [4.0, 1.606060606060606, 0.12121212121212122], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 30, text: "0.1", textsize: 11.0},
-    {name: "Text105", type: "EditableText", pos: [4.0, 0.9090909090909091, 0.12121212121212122], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 30, text: "1", textsize: 11.0},
-    {name: "Text106", type: "EditableText", pos: [4.0, 0.5757575757575758, 0.12121212121212122], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 30, text: "1", textsize: 11.0},
+    {name: "J", type: "Free", pos: [4.0, 1.8977919553623677, 0.14057718187869386], color: [1.0, 0.0, 0.0], labeled: false, size: 8.0, border: true },
+    {name: "G", type: "Free", pos: [4.0, 0.6400000000000001, 0.128], color: [1.0, 0.0, 0.0], labeled: false, size: 8.0, border: true },
+    {name: "Text101", type: "EditableText", pos: [4.0, 2.6153846153846154, 0.12307692307692308], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 20, text: "0.5", textsize: 11.0},
+    {name: "Text102", type: "EditableText", pos: [4.0, 2.356923076923077, 0.12307692307692308], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 20, text: "4", textsize: 11.0},
+    {name: "Text103", type: "EditableText", pos: [4.0, 1.876923076923077, 0.12307692307692308], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 20, text: "0.1", textsize: 11.0},
+    {name: "Text104", type: "EditableText", pos: [4.0, 1.6307692307692307, 0.12307692307692308], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 20, text: "2", textsize: 11.0},
+    {name: "Text105", type: "EditableText", pos: [4.0, 0.9230769230769231, 0.12307692307692308], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 20, text: "10", textsize: 11.0},
+    {name: "Text106", type: "EditableText", pos: [4.0, 0.5846153846153846, 0.12307692307692308], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 1.0, minwidth: 20, text: "10", textsize: 11.0},
     {name: "Text100", type: "Button", pos: [4.0, 0.43478260869565216, 0.17391304347826086], color: [0.0, 0.0, 0.0], fillcolor: [0.0, 0.0, 1.0], fillalpha: 0.27272728085517883, script: "renflag=-1*renflag;", text: "連動", textsize: 18.0}
   ],
   ports: [{
     width: 767,
     height: 626,
     id: "CSCanvas",
-    transform: [{visibleRect: [-3.869169310542446, 30.816149898859337, 38.22519751479168, -3.5398783053898972]}],
+    transform: [{visibleRect: [-3.0740870601440773, 28.740918971124795, 36.08534437814926, -3.2197121636491666]}],
     grid: 1.0,
     background: "rgb(247,247,247)"
   }],
