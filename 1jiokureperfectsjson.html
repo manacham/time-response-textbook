@@ -732,20 +732,6 @@ Putonseg(name,p1org,p2org,options):=(
     parse(name+".x="+tmp+";"); //190415
   ); //190120to
 );
-Ptselected():=Ptselected(allpoints()); //190805
-Ptselected(ptlistorg):=(
- regional(ptlist,flg,Eps);
- Eps=StrictSep;//(XMAX-XMIN)/10; //190505,221003
- flg=0;
- ptlist=ptlistorg; //190505[2lines]
- if(!islist(ptlist),ptlist=[ptlist]);
- forall(ptlist,
-  if(flg==0,
-    if(|mouse().xy-#.xy|<Eps,flg=1); // 
-  );
- );
- if(flg==0,false,true);
-);
 Textedit(no):=(
   regional(tmp,tmp1,tmp2);
   tmp="Text"+text(no)+".currenttext";
@@ -765,6 +751,20 @@ tmp1=Textedit(n0); //
   if(length(tmp2)==0,out=str,out=tmp2);
   out;
 ); //210208to
+Ptselected():=Ptselected(allpoints()); //190805
+Ptselected(ptlistorg):=(
+ regional(ptlist,flg,Eps);
+ Eps=StrictSep;//(XMAX-XMIN)/10; //190505,221003
+ flg=0;
+ ptlist=ptlistorg; //190505[2lines]
+ if(!islist(ptlist),ptlist=[ptlist]);
+ forall(ptlist,
+  if(flg==0,
+    if(|mouse().xy-#.xy|<Eps,flg=1); // 
+  );
+ );
+ if(flg==0,false,true);
+);
 Subsedit(no,str):=(
  regional(tmp,tmp1);
  if(isstring(str),
@@ -3626,9 +3626,12 @@ if(zoomX>zoomMaxX,zoomX=zoomMaxX);
 zoomY=requestedZoomY;
 if(zoomY>zoomMaxY,zoomY=zoomMaxY);
 
+if(!isreal(renflagPrev),
+  renflagPrev=-1;
+);
 
-if(renflag==1,
-  if(zoomX>zoomY,
+if(renflag==1 & renflagPrev==-1,
+  if(zoomX>=zoomY,
     zoomY=zoomX;
     requestedZoomY=zoomX;
     G.x=F.x;
@@ -3638,11 +3641,30 @@ if(renflag==1,
     requestedZoomX=zoomY;
     F.x=G.x;
   );
+);
+
+if(renflag==1,
+  if(Ptselected(F),
+    zoomX=requestedZoomX;
+    zoomY=zoomX;
+    requestedZoomY=zoomX;
+    G.x=F.x;
+  );
+
+  if(Ptselected(G),
+    zoomY=requestedZoomY;
+    zoomX=zoomY;
+    requestedZoomX=zoomY;
+    F.x=G.x;
+  );
+
   requestedZoomX=zoomX;
   requestedZoomY=zoomY;
   Subsedit(105,text(zoomX+0));
   Subsedit(106,text(zoomY+0));
 );
+
+renflagPrev=renflag;
 
 
 xT=NE.x-S.x;
@@ -3813,10 +3835,10 @@ var cdy = CindyJS({
     {name: "Text0", type: "Button", pos: [4.0, 0.43478260869565216, 0.17391304347826086], color: [0.0, 0.0, 0.0], fillcolor: [0.0, 0.0, 1.0], fillalpha: 0.27272728085517883, script: "renflag=-1*renflag;", text: "連動", textsize: 18.0}
   ],
   ports: [{
-    width: 767,
-    height: 626,
+    width: 798,
+    height: 661,
     id: "CSCanvas",
-    transform: [{visibleRect: [-2.5241482887984548, 26.393278709086754, 35.06850680845232, -4.288601461550773]}],
+    transform: [{visibleRect: [-2.5241482887984548, 27.324517883594922, 36.58789704054459, -5.072802871662914]}],
     grid: 0.5,
     background: "rgb(247,247,247)"
   }],
